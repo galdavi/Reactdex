@@ -53,6 +53,7 @@ export default function usePokedexData(url: string) {
     // the an error message on where the fetch failed
   useEffect(() => {
     if (speciesURL.length === 0) {
+        
       return;
     }
     const controller = new AbortController();

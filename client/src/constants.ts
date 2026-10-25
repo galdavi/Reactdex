@@ -58,6 +58,16 @@ export const TYPE_COLORS = {
   fairy: "bg-fuchsia-500",
 } as const;
 
+export const STAT_COLUMNS = [
+    "total",
+    "hp",
+    "attack",
+    "defense",
+    "special-attack",
+    "special-defense",
+    "speed",
+] as const;
+
 export type PokemonTypeName = keyof typeof TYPE_COLORS;
 export type PokemonGeneration = keyof typeof POKEMON_GENERATIONS;
 

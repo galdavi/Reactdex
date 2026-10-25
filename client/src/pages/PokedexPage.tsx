@@ -1,10 +1,10 @@
 import { useEffect, useId, useState } from "react";
 import { GEN_API_URL, NATIONAL_POKEDEX_API_URL } from "../constants";
 import type { NamedAPIResource } from "../types";
-import PageLoader from "../components/PageLoader";
+import PageLoader from "../components/ui/PageLoader";
 import PokedexViewer from "../components/pokedex/PokedexViewer";
-import NotFoundPage from "./NotFoundPage";
 import usePokedexData from "../hooks/usePokedexData";
+import FetchErrorPage from "./FetchErrorPage";
 
 
 function getGenerationMap(data: NamedAPIResource[]) {
@@ -60,10 +60,9 @@ export default function PokedexPage() {
         return () => controller.abort();
     }, []);
 
-    console.log(pokedex);
     if (error || pokedexError) {
         return (
-            <NotFoundPage />);
+            <FetchErrorPage />);
     }
     if (isGenerationLoading) {
         return (

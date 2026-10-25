@@ -14,7 +14,7 @@ function App() {
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<PokedexPage />} />
-          <Route path="pokemon-details" element={<PokemonIndex/>}/>
+          <Route path="pokemon-index" element={<PokemonIndex/>}/>
           <Route path="pokemon-details/:pokemonName" element={<PokemonDetails />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
