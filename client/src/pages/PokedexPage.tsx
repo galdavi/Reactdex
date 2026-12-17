@@ -79,7 +79,7 @@ export default function PokedexPage() {
                     className="px-1 border rounded-sm"
                     name={selectedGen}
                     value={selectedGen}
-                    onChange={(e) => { setSelectedGen(e.target.value); }}>
+                    onChange={(e) => { setSelectedGen(e.target.value) }}>
                     {Array.from(generation.keys(), (gen) => <option key={gen}>{gen}</option>)}
                 </select>
             </div>

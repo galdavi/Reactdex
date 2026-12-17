@@ -25,8 +25,8 @@ export default function Navbar() {
                 </button>
                 <div className="hidden sm:flex gap-4    ">
 
-                <Link to="/"  className="text-sm text-white" reloadDocument>Pokedex</Link>
-                <Link to="/pokemon-index/"  className="text-sm" reloadDocument>Pokemon Index</Link>
+                <Link to="/"  className="text-sm" >Pokedex</Link>
+                <Link to="/pokemon-index/"  className="text-sm">Index</Link>
                 <SearchBar/>
                 </div>
             </nav>
@@ -39,7 +39,7 @@ export default function Navbar() {
                     >Pokedex</Link>
                     <Link to="/pokemon-index"
                         className={mobileMenuButton}
-                    >Pokemon Index</Link>
+                    >Index</Link>
                     <button 
                         className={mobileMenuButton}
                     onClick={() => setOpenSearch(prev => !prev)}>Search </button>

@@ -11,7 +11,7 @@ export default function usePokedexData(url: string) {
   const [pokedex, setPokedex] = useState<PokedexData[]>([]); 
   const [speciesURL, setSpeciesURL] = useState<string[]>([]);
   const [pokedexError, setPokedexError] = useState<boolean>(false);
-  const [isPokedexLoading, setIsPokedexLoading] = useState(false);
+  const [isPokedexLoading, setIsPokedexLoading] = useState(true);
   
   //App should display an error if the fetch fails.
   useEffect(() => {
@@ -45,6 +45,7 @@ export default function usePokedexData(url: string) {
         }
         console.error(error);
         setPokedexError(true);
+        setIsPokedexLoading(false);
       });
     return () => controller.abort();
   }, [url]);

@@ -239,3 +239,9 @@ export interface PokemonIndexData {
   };
 }
 
+export type SortKey = "id" | "name" | keyof PokemonIndexData["stats"];
+
+export interface SortConfig {
+  key: SortKey;
+  isAscending: boolean;
+}
