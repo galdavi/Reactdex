@@ -8,35 +8,33 @@ import BreedingData from "../components/pokemon-details/BreedingData";
 import Artwork from "../components/pokemon-details/Artwork";
 import PokedexEntries from "../components/pokemon-details/PokedexEntries";
 import Evolution from "../components/pokemon-details/Evolution";
-import PageLoader from "../components/PageLoader";
+import PageLoader from "../components/ui/PageLoader";
 import PageTitle from "../components/pokemon-details/PageTitle";
-import usePokemonData from "../usePokemonData";
+import usePokemonData from "../hooks/usePokemonData";
 import PokemonNotFound from "../components/pokedex/PokemonNotFound";
-import NotFoundPage from "./NotFoundPage";
+import FetchErrorPage from "./FetchErrorPage";
 
 
 export default function PokemonDetails() {
     const param = useParams();
     let query = param.pokemonName ?? "";
-    query = query.toLowerCase().replace(/0+/, "");
+    query = query.toLowerCase().replace(/^0+/, "");
     const url = POKEMON_SPECIES_API_URL + query;
 
-    const { state, isLoading, selectPokemonForm } = usePokemonData(url);
+    const { data: pokemonData, isLoading, selectPokemonForm } = usePokemonData(url);
 
     const detailsSectionLayout = "flex flex-col lg:flex-row w-full items-center justify-evenly gap-8 pb-10";
 
-    const { pokemon, pokemonSpecies, evolutionChain, pokedex, error } = state;
+    const { pokemon, pokemonSpecies, evolutionChain, pokedex, error } = pokemonData;
     function handleFormChange(newFormURL: string) {
         selectPokemonForm(newFormURL);
     }
 
     if (error === "error") {
         return (
-            <NotFoundPage />
+            <FetchErrorPage />
         );
     }
-
-    console.log();
     if (error === "not-found") {
         return (
             <PokemonNotFound query={query} pokedexData={pokedex?.pokemon_entries ?? []}/>

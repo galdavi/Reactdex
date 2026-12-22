@@ -2,9 +2,9 @@
 import type { Pokemon } from "../../types";
 import { formatPokemonID, toTitleCase } from "../../helpers/formatters";
 import ImageNotFound from "../../assets/image-not-found.png";
-import PokemonTypeBadges from "../PokemonTypeBadges";
+import PokemonTypeBadges from "../ui/PokemonTypeBadges";
 import { Link } from "react-router-dom";
-import ImageWithLoader from "../ImageWithLoader";
+import ImageWithLoader from "../ui/ImageWithLoader";
 
 interface PokedexCardProps {
     id: number;
@@ -29,8 +29,13 @@ export default function PokedexCard({ id, name, pokemon }: PokedexCardProps) {
              w-full h-auto max-w-36 min-w-34 py-4 px-2
              bg-card-secondary-background rounded-md ">
 
-                <ImageWithLoader imageSrc={pokemon.sprites.other.home.front_default ?? ImageNotFound}
-                    alt={name}/>
+                <ImageWithLoader
+                    imageSrc={pokemon.sprites.other.home.front_default ?? ImageNotFound}
+                    alt={name}
+                    height="h-auto"
+                    width="w-full"
+                    background="bg-card-secondary-background" 
+                    rounded="rounded-md"/>
             </Link>
 
             <Link to={`/pokemon-details/${id}`}

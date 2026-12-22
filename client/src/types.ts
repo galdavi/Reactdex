@@ -147,7 +147,7 @@ interface FlavorText {
   language: NamedAPIResource;
   version: NamedAPIResource;
 }
-interface PokemonStat {
+export interface PokemonStat {
   stat: NamedAPIResource;
   effort: number;
   base_stat: number;
@@ -207,18 +207,41 @@ export interface ErrorState {
 export type PokemonDataError = "not-found" | "error" | null;
 export type Content = Array<{ label: string; value: React.ReactNode }>;
 
-//The PokedexCardData type is a union because it allows us
-//to handle the error state properly. 
-export type PokedexCardData =
-    | {
-        isError: false;
-        id: number;
-        species: PokemonSpecies;
-        pokemon: Pokemon;
+//The PokedexData type is a union because it allows us
+//to handle the error state properly.
+export type PokedexData =
+  | {
+      isError: false;
+      id: number;
+      species: PokemonSpecies;
+      pokemon: Pokemon;
     }
-    | {
-        isError: true;
-        id: number;
-        species: PokemonSpecies | null;
-        pokemon: Pokemon | null;
-    }; 
+  | {
+      isError: true;
+      id: number;
+      species: PokemonSpecies | null;
+      pokemon: Pokemon | null;
+    };
+
+export interface PokemonIndexData {
+  sprite: string;
+  id: number;
+  name: string;
+  types: PokemonType[];
+  stats: {
+    total: number;
+    hp: number;
+    attack: number;
+    defense: number;
+    "special-attack": number;
+    "special-defense": number;
+    speed: number;
+  };
+}
+
+export type SortKey = "id" | "name" | keyof PokemonIndexData["stats"];
+
+export interface SortConfig {
+  key: SortKey;
+  isAscending: boolean;
+}

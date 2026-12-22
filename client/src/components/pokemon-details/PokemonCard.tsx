@@ -3,7 +3,7 @@ import type { Pokemon } from "../../types";
 import { POKEMON_API_URL, cardSizeClasses } from "../../constants";
 import { formatPokemonID, getPokemonID, toTitleCase } from "../../helpers/formatters";
 import imageNotFound from "../../assets/image-not-found.png";
-import PokemonTypeBadges from "../PokemonTypeBadges";
+import PokemonTypeBadges from "../ui/PokemonTypeBadges";
 import { Link } from "react-router-dom";
 
 interface PokemonCardProps {

@@ -1,6 +1,6 @@
 import { formatPokemonID, toTitleCase } from "../../helpers/formatters";
 import { type Pokemon, type PokemonSpecies, type Content } from "../../types";
-import PokemonTypeBadges from "../PokemonTypeBadges";
+import PokemonTypeBadges from "../ui/PokemonTypeBadges";
 import DataCol from "./DataCol";
 
 
